@@ -1,0 +1,320 @@
+:root {
+      --bg: #050607;
+      --accent: #36d6b5;
+      --text: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .wrapper {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #050607;
+    }
+
+    /*
+      This is the image underneath the zooming image.
+      We reuse our generated image, but treat it differently
+      so the transition feels like we're passing through it.
+    */
+    .hero {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(2, 5, 6, 0.22) 0%,
+          rgba(2, 5, 6, 0.5) 100%
+        ),
+        url("https://paymegpt.com/objects/generated-images/2/1787540429254-f6cc26df5a363533.png");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      transform: scale(1);
+      will-change: transform;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(54, 214, 181, 0.03) 0%,
+          rgba(0, 0, 0, 0.08) 42%,
+          rgba(0, 0, 0, 0.62) 100%
+        );
+
+      pointer-events: none;
+    }
+
+    /*
+      Content is initially hidden behind the foreground image.
+      It fades in as the foreground zooms toward the viewer.
+    */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+
+      width: min(1100px, 90vw);
+      margin: 0 auto;
+
+      text-align: center;
+
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .eyebrow {
+      margin-bottom: 20px;
+
+      font-size: clamp(11px, 1vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .hero-title {
+      max-width: 1000px;
+      margin: 0 auto;
+
+      font-size: clamp(48px, 8vw, 126px);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      font-weight: 750;
+
+      text-wrap: balance;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-description {
+      width: min(650px, 86vw);
+      margin: 28px auto 0;
+
+      font-size: clamp(15px, 1.4vw, 20px);
+      line-height: 1.55;
+      font-weight: 500;
+
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /*
+      Foreground layer.
+      This is the image that physically zooms toward the viewer.
+    */
+    .image-container {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      z-index: 5;
+
+      overflow: hidden;
+
+      perspective: 1000px;
+
+      background: #050607;
+
+      will-change: opacity;
+    }
+
+    .image-container img {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+      object-position: center;
+
+      transform-origin: center center;
+
+      will-change:
+        transform,
+        opacity;
+    }
+
+    /*
+      Dark vignette on the foreground image.
+    */
+    .image-container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        radial-gradient(
+          circle at center,
+          transparent 10%,
+          rgba(0, 0, 0, 0.08) 50%,
+          rgba(0, 0, 0, 0.48) 100%
+        );
+
+      pointer-events: none;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: max(26px, env(safe-area-inset-bottom));
+
+      z-index: 10;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+
+      transform: translateX(-50%);
+
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+
+      color: rgba(255, 255, 255, 0.65);
+
+      pointer-events: none;
+
+      will-change: opacity;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 38px;
+
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.8),
+          rgba(255, 255, 255, 0)
+        );
+    }
+
+    /*
+      Small section after the zoom so you can clearly
+      feel the scroll release after the pinned animation.
+    */
+    .after-section {
+      position: relative;
+
+      min-height: 100vh;
+      min-height: 100svh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 80px 24px;
+
+      background:
+        radial-gradient(
+          circle at 50% 0%,
+          rgba(54, 214, 181, 0.12),
+          transparent 40%
+        ),
+        #050607;
+    }
+
+    .after-inner {
+      width: min(900px, 90vw);
+      text-align: center;
+    }
+
+    .after-inner h2 {
+      font-size: clamp(42px, 7vw, 96px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      font-weight: 750;
+    }
+
+    .after-inner h2 span {
+      color: var(--accent);
+    }
+
+    .after-inner p {
+      max-width: 600px;
+      margin: 28px auto 0;
+
+      color: rgba(255, 255, 255, 0.6);
+
+      font-size: clamp(16px, 1.4vw, 20px);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: clamp(48px, 14vw, 78px);
+        line-height: 0.96;
+      }
+
+      .hero-description {
+        margin-top: 22px;
+      }
+
+      .image-container img {
+        /*
+          Keeps the generated landscape image filling mobile screens.
+        */
+        object-position: center center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .image-container {
+        display: none;
+      }
+
+      .hero-content {
+        opacity: 1;
+        transform: none;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+    }
